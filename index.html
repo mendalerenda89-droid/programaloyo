@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mesón do Loyo — Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0a0a0a;--ch:#1a1a1a;--dark:#242424;--bdr:#3a3a3a;
+  --txt:#e8e8e8;--dim:#999;--amb:#f59e0b;
+  --grn:#22c55e;--blu:#3b82f6;--ora:#f97316;--pur:#a855f7;--red:#ef4444;
+  --gold:#c9a84c;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--black);
+  color:var(--txt);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:24px 16px;
+}
+
+/* Background texture */
+body::before{
+  content:'';position:fixed;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.04) 0%, transparent 60%);
+  pointer-events:none;
+}
+
+.wrapper{width:100%;max-width:420px;position:relative;z-index:1;}
+
+/* Header */
+.logo-block{text-align:center;margin-bottom:36px;}
+.logo-main{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;letter-spacing:5px;color:var(--amb);line-height:1;}
+.logo-main em{color:var(--txt);font-style:normal;}
+.logo-sub{font-size:11px;color:var(--dim);letter-spacing:3px;margin-top:4px;text-transform:uppercase;}
+.logo-divider{width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--amb),transparent);margin:14px auto 0;}
+
+/* Section labels */
+.section-lbl{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--dim);margin:28px 0 10px;padding-left:4px;}
+
+/* App buttons */
+.app-btn{
+  display:flex;align-items:center;gap:16px;
+  width:100%;padding:16px 18px;
+  background:var(--ch);
+  border:1px solid var(--bdr);
+  border-radius:14px;
+  color:var(--txt);
+  text-decoration:none;
+  transition:all .18s;
+  margin-bottom:10px;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+}
+.app-btn::before{
+  content:'';position:absolute;inset:0;opacity:0;transition:opacity .18s;
+}
+.app-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.4);}
+.app-btn:active{transform:scale(.98);}
+
+/* Color accents per button */
+.app-btn.cam{border-color:rgba(245,158,11,.3);}
+.app-btn.cam::before{background:rgba(245,158,11,.04);}
+.app-btn.cam:hover{border-color:rgba(245,158,11,.6);box-shadow:0 8px 24px rgba(245,158,11,.1);}
+.app-btn.cam:hover::before{opacity:1;}
+
+.app-btn.caja{border-color:rgba(168,85,247,.3);}
+.app-btn.caja::before{background:rgba(168,85,247,.04);}
+.app-btn.caja:hover{border-color:rgba(168,85,247,.6);box-shadow:0 8px 24px rgba(168,85,247,.1);}
+.app-btn.caja:hover::before{opacity:1;}
+
+.app-btn.c1{border-color:rgba(59,130,246,.3);}
+.app-btn.c1::before{background:rgba(59,130,246,.04);}
+.app-btn.c1:hover{border-color:rgba(59,130,246,.6);box-shadow:0 8px 24px rgba(59,130,246,.1);}
+.app-btn.c1:hover::before{opacity:1;}
+
+.app-btn.c2{border-color:rgba(249,115,22,.3);}
+.app-btn.c2::before{background:rgba(249,115,22,.04);}
+.app-btn.c2:hover{border-color:rgba(249,115,22,.6);box-shadow:0 8px 24px rgba(249,115,22,.1);}
+.app-btn.c2:hover::before{opacity:1;}
+
+.app-btn.esc{border-color:rgba(201,168,76,.3);}
+.app-btn.esc::before{background:rgba(201,168,76,.04);}
+.app-btn.esc:hover{border-color:rgba(201,168,76,.6);box-shadow:0 8px 24px rgba(201,168,76,.1);}
+.app-btn.esc:hover::before{opacity:1;}
+
+/* Icon */
+.btn-ico{
+  width:44px;height:44px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;
+}
+.cam .btn-ico{background:rgba(245,158,11,.12);}
+.caja .btn-ico{background:rgba(168,85,247,.12);}
+.c1 .btn-ico{background:rgba(59,130,246,.12);}
+.c2 .btn-ico{background:rgba(249,115,22,.12);}
+.esc .btn-ico{background:rgba(201,168,76,.12);}
+
+/* Text */
+.btn-text{flex:1;text-align:left;}
+.btn-name{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;line-height:1;}
+.cam .btn-name{color:var(--amb);}
+.caja .btn-name{color:var(--pur);}
+.c1 .btn-name{color:var(--blu);}
+.c2 .btn-name{color:var(--ora);}
+.esc .btn-name{color:var(--gold);}
+.btn-desc{font-size:11px;color:var(--dim);margin-top:2px;}
+
+/* Arrow */
+.btn-arrow{font-size:18px;color:var(--bdr);transition:all .18s;flex-shrink:0;}
+.app-btn:hover .btn-arrow{color:var(--dim);transform:translateX(3px);}
+
+/* Footer */
+.footer{text-align:center;margin-top:40px;font-size:10px;color:var(--dim);letter-spacing:1px;opacity:.5;}
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <div class="logo-block">
+    <div class="logo-main">MESÓN<em> DO LOYO</em></div>
+    <div class="logo-sub">Sistema de Gestión</div>
+    <div class="logo-divider"></div>
+  </div>
+
+  <!-- RESTAURANTE -->
+  <div class="section-lbl">🍽️ Restaurante</div>
+
+  <a href="camarero.html" class="app-btn cam">
+    <div class="btn-ico">🧑‍🍳</div>
+    <div class="btn-text">
+      <div class="btn-name">Camarero</div>
+      <div class="btn-desc">Tomar y enviar comandas</div>
+    </div>
+    <div class="btn-arrow">›</div>
+  </a>
+
+  <a href="caja.html" class="app-btn caja">
+    <div class="btn-ico">💰</div>
+    <div class="btn-text">
+      <div class="btn-name">Caja</div>
+      <div class="btn-desc">Cobros, totales y exportar Excel</div>
+    </div>
+    <div class="btn-arrow">›</div>
+  </a>
+
+  <a href="cocina1.html" class="app-btn c1">
+    <div class="btn-ico">👨‍🍳</div>
+    <div class="btn-text">
+      <div class="btn-name">Cocina 1</div>
+      <div class="btn-desc">Entrantes, ensaladas, pescados, postres</div>
+    </div>
+    <div class="btn-arrow">›</div>
+  </a>
+
+  <a href="cocina2.html" class="app-btn c2">
+    <div class="btn-ico">🔥</div>
+    <div class="btn-text">
+      <div class="btn-name">Cocina 2</div>
+      <div class="btn-desc">Carnes, ensaladas, pescados</div>
+    </div>
+    <div class="btn-arrow">›</div>
+  </a>
+
+  <div class="footer">Mesón do Loyo · La Casa de las Anguilas</div>
+</div>
+</body>
+</html>
