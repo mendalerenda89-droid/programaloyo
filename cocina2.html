@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mesón do Loyo — Cocina 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--black:#0a0a0a;--ch:#1a1a1a;--dark:#242424;--card:#2e2e2e;--bdr:#3a3a3a;--txt:#e8e8e8;--dim:#999;--amb:#f59e0b;--grn:#22c55e;--red:#ef4444;--ora:#f97316;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--black);color:var(--txt);height:100vh;overflow:hidden;display:flex;flex-direction:column;}
+
+header{background:#1a0e00;border-bottom:2px solid var(--ora);padding:0 14px;height:50px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:2px;color:var(--ora);}
+.logo em{color:var(--txt);font-style:normal;}
+.logo small{font-family:'DM Sans',sans-serif;font-size:10px;color:var(--dim);font-weight:400;margin-left:5px;}
+.hright{display:flex;align-items:center;gap:8px;}
+.pill{display:flex;align-items:center;gap:4px;font-size:10px;padding:2px 8px;border-radius:20px;border:1px solid;}
+.pill.ok{background:rgba(34,197,94,.1);color:var(--grn);border-color:rgba(34,197,94,.3);}
+.pill.err{background:rgba(239,68,68,.1);color:var(--red);border-color:rgba(239,68,68,.3);}
+.pill.wait{background:rgba(249,115,22,.1);color:var(--ora);border-color:rgba(249,115,22,.3);}
+.pdot{width:5px;height:5px;border-radius:50%;background:currentColor;}
+.pill.ok .pdot{animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.clk{font-family:'DM Mono',monospace;font-size:11px;color:var(--dim);}
+.clear-btn{padding:4px 11px;border-radius:7px;border:1px solid rgba(239,68,68,.35);background:rgba(239,68,68,.1);color:var(--red);font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;cursor:pointer;transition:all .15s;}
+.clear-btn:hover{background:var(--red);color:#fff;}
+
+/* TWO-COLUMN LAYOUT */
+.cols{display:flex;flex:1;overflow:hidden;}
+.col{display:flex;flex-direction:column;flex:1;overflow:hidden;min-width:0;}
+.col-pending{border-right:2px solid var(--bdr);}
+
+.col-hdr{padding:8px 12px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;border-bottom:1px solid var(--bdr);}
+.col-title{font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:2px;}
+.col-pending .col-title{color:var(--ora);}
+.col-done .col-title{color:var(--grn);}
+.col-cnt{font-family:'DM Mono',monospace;font-size:11px;padding:2px 7px;border-radius:10px;}
+.col-pending .col-cnt{background:rgba(249,115,22,.15);color:var(--ora);}
+.col-done .col-cnt{background:rgba(34,197,94,.15);color:var(--grn);}
+
+.col-body{flex:1;overflow-y:auto;padding:10px;}
+.col-body::-webkit-scrollbar{width:3px;}
+.col-body::-webkit-scrollbar-thumb{background:var(--bdr);border-radius:3px;}
+
+.empty-col{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--dim);}
+.empty-ico{font-size:40px;opacity:.1;}
+.empty-txt{font-size:12px;opacity:.4;letter-spacing:1px;}
+
+/* CARDS */
+.ko{border-radius:10px;border:2px solid var(--bdr);overflow:hidden;margin-bottom:8px;transition:all .2s;}
+
+/* PENDING — vivid orange */
+.col-pending .ko{background:var(--card);border-color:#3a1a00;}
+.col-pending .ko.urgent{border-color:var(--red);box-shadow:0 0 8px rgba(239,68,68,.25);}
+.col-pending .ko-bar{height:3px;background:var(--ora);}
+.col-pending .ko.urgent .ko-bar{background:var(--red);}
+.col-pending .ko-table{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:2px;color:var(--ora);}
+.col-pending .ko.urgent .ko-table{color:var(--red);}
+.col-pending .ko-qty{font-family:'Bebas Neue',sans-serif;font-size:17px;color:var(--ora);min-width:18px;line-height:1;}
+.col-pending .ko.urgent .ko-qty{color:var(--red);}
+
+/* DONE — muted, strikethrough */
+.col-done .ko{background:rgba(20,20,20,.8);border-color:#2a2a2a;opacity:.65;}
+.col-done .ko-bar{height:3px;background:var(--grn);}
+.col-done .ko-table{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:2px;color:var(--grn);}
+.col-done .ko-qty{font-family:'Bebas Neue',sans-serif;font-size:17px;color:var(--grn);min-width:18px;line-height:1;}
+.col-done .ko-name{text-decoration:line-through;color:var(--dim)!important;}
+
+/* Shared internals */
+.koh{padding:9px 11px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--bdr);}
+.ko-info{font-size:9px;color:var(--dim);margin-top:1px;}
+.ko-time{font-family:'DM Mono',monospace;font-size:10px;padding:2px 6px;border-radius:5px;font-weight:600;}
+.ko-time.fresh{background:rgba(34,197,94,.15);color:var(--grn);}
+.ko-time.med{background:rgba(245,158,11,.15);color:var(--amb);}
+.ko-time.late{background:rgba(239,68,68,.15);color:var(--red);}
+.ko-time.done{background:rgba(34,197,94,.1);color:var(--grn);}
+.ko-items{padding:7px 10px;display:flex;flex-direction:column;gap:3px;}
+.ko-item{display:flex;align-items:center;gap:5px;padding:5px 6px;background:var(--dark);border-radius:5px;}
+.col-done .ko-item{background:rgba(30,30,30,.5);}
+.ko-ico{font-size:15px;}
+.ko-name{flex:1;font-size:11px;font-weight:500;color:var(--txt);}
+.ko-chk{width:19px;height:19px;border-radius:4px;border:1.5px solid var(--bdr);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:10px;transition:all .12s;color:transparent;flex-shrink:0;}
+.ko-chk.on{background:var(--grn);border-color:var(--grn);color:#fff;}
+.ko-note{margin:0 10px 7px;background:rgba(245,158,11,.08);border-left:3px solid var(--amb);padding:4px 8px;border-radius:0 4px 4px 0;font-size:10px;color:#fcd34d;font-style:italic;}
+.ko-footer{padding:7px 10px;border-top:1px solid var(--bdr);display:flex;gap:5px;}
+.kbtn{flex:1;padding:7px;border-radius:6px;border:none;font-family:'DM Sans',sans-serif;font-size:10px;font-weight:700;cursor:pointer;transition:all .15s;}
+.kbtn.green{background:var(--grn);color:#fff;}
+.kbtn.green:hover{background:#16a34a;}
+.kbtn.grey{background:var(--dark);color:var(--dim);border:1px solid var(--bdr);}
+.kbtn.grey:hover{background:var(--red);color:#fff;}
+.kbtn.del{background:rgba(239,68,68,.1);color:var(--red);border:1px solid rgba(239,68,68,.2);}
+.kbtn.del:hover{background:var(--red);color:#fff;}
+
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--ch);border:1px solid var(--bdr);border-radius:10px;padding:9px 16px;font-size:12px;font-weight:500;transition:transform .3s cubic-bezier(.34,1.56,.64,1);z-index:999;white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.5);}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.toast.info{border-color:var(--amb);color:var(--amb);}
+.toast.ok{border-color:var(--grn);color:var(--grn);}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">MESÓN<em> DO LOYO</em><small>COCINA 2</small></div>
+  <div class="hright">
+    <div class="pill wait" id="cpill"><div class="pdot"></div><span id="ctxt">Conectando...</span></div>
+    <div class="clk" id="clk">--:--:--</div>
+    <button class="clear-btn" onclick="clearAllDone()">🗑️ Borrar finalizados</button>
+  </div>
+</header>
+
+<div class="cols">
+  <div class="col col-pending">
+    <div class="col-hdr">
+      <span class="col-title">🔥 Pendientes</span>
+      <span class="col-cnt" id="cnt-pending">0</span>
+    </div>
+    <div class="col-body" id="grid-pending">
+      <div class="empty-col"><div class="empty-ico">🔥</div><div class="empty-txt">Sin comandas</div></div>
+    </div>
+  </div>
+  <div class="col col-done">
+    <div class="col-hdr">
+      <span class="col-title">✅ Finalizados</span>
+      <span class="col-cnt" id="cnt-done">0</span>
+    </div>
+    <div class="col-body" id="grid-done">
+      <div class="empty-col"><div class="empty-ico">✅</div><div class="empty-txt">Nada finalizado</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const FB   = 'https://comandas-16a20-default-rtdb.europe-west1.firebasedatabase.app';
+const NODE = 'cocina2';
+let live = {}, known = new Set(), lastStr = '';
+
+setInterval(()=>{ document.getElementById('clk').textContent=new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit',second:'2-digit'}); },1000);
+
+async function poll(){
+  try{
+    const r=await fetch(`${FB}/${NODE}.json`);
+    if(!r.ok)throw 0;
+    const data=await r.json()||{};
+    document.getElementById('cpill').className='pill ok';
+    document.getElementById('ctxt').textContent='🔥 En vivo';
+    Object.entries(data).forEach(([k,o])=>{
+      if(!known.has(k)&&o.status==='pending')toast(`🍽️ Nueva — ${o.table}`,'info');
+      known.add(k);
+    });
+    const s=JSON.stringify(data);
+    if(s!==lastStr){lastStr=s;live=data;render();}
+  }catch{
+    document.getElementById('cpill').className='pill err';
+    document.getElementById('ctxt').textContent='Sin conexión';
+  }
+}
+setInterval(poll,3000);poll();
+
+function render(){
+  const pending=Object.entries(live).filter(([,o])=>o.status==='pending').sort(([,a],[,b])=>new Date(a.time)-new Date(b.time));
+  const done=Object.entries(live).filter(([,o])=>o.status==='ready').sort(([,a],[,b])=>new Date(b.time)-new Date(a.time));
+  document.getElementById('cnt-pending').textContent=pending.length;
+  document.getElementById('cnt-done').textContent=done.length;
+  const gp=document.getElementById('grid-pending'),gd=document.getElementById('grid-done');
+  if(!pending.length){gp.innerHTML='<div class="empty-col"><div class="empty-ico">🔥</div><div class="empty-txt">Sin comandas</div></div>';}
+  else{gp.innerHTML='';pending.forEach(([k,o])=>gp.appendChild(makeCard(k,o,false)));}
+  if(!done.length){gd.innerHTML='<div class="empty-col"><div class="empty-ico">✅</div><div class="empty-txt">Nada finalizado</div></div>';}
+  else{gd.innerHTML='';done.forEach(([k,o])=>gd.appendChild(makeCard(k,o,true)));}
+}
+
+function tinfo(iso){const m=Math.floor((Date.now()-new Date(iso))/60000);return m<10?{l:`${m} min`,c:'fresh'}:m<20?{l:`${m} min`,c:'med'}:{l:`${m} min ⚠️`,c:'late'};}
+
+function makeCard(key,o,isDone){
+  const el=document.createElement('div');
+  const ti=tinfo(o.time);
+  el.className='ko'+(!isDone&&ti.c==='late'?' urgent':'');
+  const items=(o.items||[]).map((it,i)=>`
+    <div class="ko-item">
+      <div class="ko-qty">${it.qty}×</div><div class="ko-ico">${it.e||'🍽️'}</div>
+      <div class="ko-name">${it.n||it.name||'—'}</div>
+      ${!isDone?`<button class="ko-chk ${it.done?'on':''}" onclick="toggleItem('${key}',${i})">✓</button>`:''}
+    </div>`).join('');
+  const note=o.note?`<div class="ko-note">📝 ${o.note}</div>`:'';
+  const timeEl=isDone?`<span class="ko-time done">✅ Listo</span>`:`<span class="ko-time ${ti.c}">${ti.l}</span>`;
+  const footer=isDone
+    ?`<button class="kbtn del" onclick="deleteOrder('${key}')">🗑️ Eliminar</button>`
+    :`<button class="kbtn green" onclick="markDone('${key}')">✅ Listo</button><button class="kbtn grey" onclick="cancelOrder('${key}')">✕</button>`;
+  el.innerHTML=`<div class="ko-bar"></div><div class="koh"><div><div class="ko-table">${o.table||'—'}</div><div class="ko-info">👤 ${o.waiter||'—'}</div></div>${timeEl}</div><div class="ko-items">${items}</div>${note}<div class="ko-footer">${footer}</div>`;
+  return el;
+}
+
+async function markDone(key){const o=live[key];const items=(o.items||[]).map(it=>({...it,done:true}));await fetch(`${FB}/${NODE}/${key}.json`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'ready',items})});toast(`✅ ${o.table} — listo`,'ok');await poll();}
+async function toggleItem(key,idx){const o=live[key];if(!o)return;const items=o.items.map((it,i)=>i===idx?{...it,done:!it.done}:it);await fetch(`${FB}/${NODE}/${key}.json`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({items})});await poll();}
+async function cancelOrder(key){await fetch(`${FB}/${NODE}/${key}.json`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'dismissed'})});await poll();}
+async function deleteOrder(key){await fetch(`${FB}/${NODE}/${key}.json`,{method:'DELETE'});delete live[key];render();}
+async function clearAllDone(){
+  const done=Object.entries(live).filter(([,o])=>o.status==='ready');
+  if(!done.length){toast('No hay finalizados','info');return;}
+  if(!confirm(`¿Borrar las ${done.length} comanda${done.length!==1?'s':''} finalizadas?`))return;
+  await Promise.all(done.map(([k])=>fetch(`${FB}/${NODE}/${k}.json`,{method:'DELETE'})));
+  done.forEach(([k])=>delete live[k]);render();toast('🗑️ Finalizados borrados','ok');
+}
+function toast(msg,type='ok'){const t=document.getElementById('toast');t.textContent=msg;t.className=`toast ${type} show`;setTimeout(()=>t.classList.remove('show'),3000);}
+</script>
+</body>
+</html>
