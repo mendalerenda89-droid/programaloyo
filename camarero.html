@@ -9,6 +9,7 @@
 :root{--black:#0a0a0a;--ch:#1a1a1a;--dark:#242424;--card:#2e2e2e;--bdr:#3a3a3a;--mut:#666;--txt:#e8e8e8;--dim:#999;--amb:#f59e0b;--ambl:#fcd34d;--grn:#22c55e;--red:#ef4444;--blu:#3b82f6;--pur:#a855f7;}
 *{margin:0;padding:0;box-sizing:border-box;}
 body{font-family:'DM Sans',sans-serif;background:var(--black);color:var(--txt);height:100vh;overflow:hidden;display:flex;flex-direction:column;}
+@media(max-width:700px){body{height:100%;overflow-y:auto;}}
 
 /* HEADER */
 header{background:var(--ch);border-bottom:1px solid var(--bdr);padding:0 14px;height:50px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
@@ -134,6 +135,73 @@ header{background:var(--ch);border-bottom:1px solid var(--bdr);padding:0 14px;he
 .toast.ok{border-color:var(--grn);color:var(--grn);}
 .toast.bad{border-color:var(--red);color:var(--red);}
 .hide{display:none!important;}
+
+/* ═══ RESPONSIVE ═══════════════════════════════ */
+@media(max-width:700px){
+  /* Header */
+  header{height:auto;padding:8px 12px;flex-wrap:wrap;gap:6px;}
+  .logo{font-size:15px;}
+  .clk{display:none;}
+  .wsel{font-size:13px;padding:5px 8px;}
+
+  /* Table bar — bigger touch targets */
+  .tbar{padding:8px 10px;gap:6px;}
+  .tbtn{min-width:62px;height:52px;border-radius:8px;font-size:11px;}
+  .tbtn-name{font-size:11px;max-width:70px;}
+  .add-btn{min-width:44px;height:52px;font-size:22px;}
+
+  /* Layout: stack vertically */
+  .wrap{flex-direction:column;overflow:visible;height:auto;flex:1;}
+
+  /* Menu panel takes full width, scrollable */
+  .mpanel{flex:none;border-right:none;border-bottom:1px solid var(--bdr);height:auto;}
+  .ctab{font-size:14px;padding:12px 8px;}
+  .stab{font-size:12px;padding:6px 14px;}
+  .stabs{padding:8px 10px;gap:6px;}
+  .mgrid{
+    height:calc(100vw * 0.55);
+    grid-template-columns:repeat(auto-fill,minmax(90px,1fr));
+    padding:8px;gap:5px;
+  }
+  .mitem{padding:10px 7px;}
+  .mico{font-size:22px;}
+  .mname{font-size:10px;}
+
+  /* Order panel: fixed bottom drawer */
+  .opanel{
+    width:100%;
+    flex-shrink:0;
+    border-top:2px solid var(--amb);
+    max-height:280px;
+    display:flex;
+  }
+  .ohdr{padding:10px 14px;}
+  .otitle{font-size:16px;}
+  .oitems{padding:6px 10px;gap:5px;}
+  .oitem{padding:8px 10px;}
+  .oico{font-size:16px;}
+  .oname{font-size:12px;}
+  .odest{font-size:10px;}
+  .qbtn{width:26px;height:26px;font-size:16px;}
+  .qnum{font-size:13px;min-width:18px;}
+  .ofooter{padding:8px 10px;gap:7px;}
+  .legend{display:none;}
+  .noteinput{font-size:13px;padding:8px 10px;}
+  .sendbtn{font-size:16px;padding:13px;letter-spacing:2px;}
+  .cerrar-btn{font-size:13px;padding:10px;}
+
+  /* Modal full width */
+  .modal{width:95vw;padding:20px;}
+  .mfinput{font-size:16px;padding:10px 12px;}/* prevent iOS zoom */
+  .mbtn{font-size:14px;padding:12px;}
+}
+
+@media(min-width:701px) and (max-width:1024px){
+  /* Tablet: narrower opanel */
+  .opanel{width:200px;}
+  .mgrid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));}
+  .tbtn{min-width:58px;height:48px;}
+}
 </style>
 </head>
 <body>

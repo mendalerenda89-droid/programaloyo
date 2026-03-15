@@ -96,6 +96,40 @@ header{background:#1a0e00;border-bottom:2px solid var(--ora);padding:0 14px;heig
 .toast.show{transform:translateX(-50%) translateY(0);}
 .toast.info{border-color:var(--amb);color:var(--amb);}
 .toast.ok{border-color:var(--grn);color:var(--grn);}
+
+/* ═══ RESPONSIVE ═══════════════════════════════ */
+@media(max-width:700px){
+  body{height:100%;overflow-y:auto;}
+  header{height:auto;padding:8px 12px;flex-wrap:wrap;gap:6px;}
+  .logo{font-size:15px;}
+  .clk{display:none;}
+  .clear-btn{font-size:12px;padding:7px 10px;}
+
+  .cols{flex-direction:column;overflow:visible;}
+  .col-pending{border-right:none;border-bottom:2px solid var(--bdr);}
+  .col-body{max-height:50vh;}
+
+  .col-hdr{padding:10px 14px;}
+  .col-title{font-size:16px;}
+  .ko{margin-bottom:10px;}
+  .koh{padding:11px 13px;}
+  .ko-table{font-size:22px;}
+  .ko-info{font-size:10px;}
+  .ko-time{font-size:11px;padding:3px 8px;}
+  .ko-items{padding:9px 12px;gap:5px;}
+  .ko-item{padding:8px 10px;gap:8px;}
+  .ko-ico{font-size:18px;}
+  .ko-name{font-size:13px;}
+  .ko-qty{font-size:20px;min-width:22px;}
+  .ko-chk{width:26px;height:26px;font-size:14px;}
+  .ko-footer{padding:9px 12px;gap:8px;}
+  .kbtn{padding:11px;font-size:13px;}
+  .ko-note{font-size:11px;padding:6px 10px;}
+}
+@media(min-width:701px) and (max-width:1024px){
+  .ko-table{font-size:17px;}
+  .kbtn{font-size:10px;}
+}
 </style>
 </head>
 <body>
